@@ -63,6 +63,7 @@
       let authPurpose = 'login';
       let pendingFrameOrigin = '';
       let pendingFrameRequestId = '';
+      let pendingFrameWindow = null;
 
       const firebaseConfig = {
         apiKey: "AIzaSyDqtR7T43_1YjCXXBxYDhzbYZdRaEflxw",
@@ -98,26 +99,29 @@
       }, 9000);
 
       window.addEventListener('message', function (event) {
-        // لا نقبل طلب المصادقة إلا من الإطار نفسه ومن نطاق Google الآمن المتوقع.
-        if (event.source !== frame.contentWindow || !isAllowedFrameOrigin(event.origin)) return;
+        // Apps Script يضع صفحة App داخل إطار Google داخلي؛ يصل الطلب من ذلك الإطار إلى نافذة GitHub العليا.
+        // نقبل فقط نطاقات Google الآمنة وطلبًا يحمل معرّفًا عشوائيًا صالحًا، ونرد إلى نافذة المصدر نفسها.
+        if (event.source === window || !isAllowedFrameOrigin(event.origin)) return;
         const data = event.data || {};
         if (data.type !== 'TDS_GOOGLE_AUTH_REQUEST') return;
         if (typeof data.requestId !== 'string' || !/^[a-f0-9]{32}$/i.test(data.requestId)) return;
         authPurpose = data.purpose === 'register' ? 'register' : 'login';
         pendingFrameOrigin = event.origin;
         pendingFrameRequestId = data.requestId;
+        pendingFrameWindow = event.source;
         authTitle.textContent = 'التحقق من حساب Google';
         authDescription.textContent = 'اضغط للمتابعة بحساب Google. سيتم التحقق من ملكية البريد وربطه بحسابك في المنصة.';
         authStatus.textContent = '';
         authContinue.disabled = false;
         authShade.style.display = 'flex';
-        frame.contentWindow.postMessage({ type: 'TDS_GOOGLE_AUTH_READY', requestId: pendingFrameRequestId }, pendingFrameOrigin);
+        pendingFrameWindow.postMessage({ type: 'TDS_GOOGLE_AUTH_READY', requestId: pendingFrameRequestId }, pendingFrameOrigin);
       });
 
       document.getElementById('authCancel').addEventListener('click', function () {
         authShade.style.display = 'none';
         pendingFrameOrigin = '';
         pendingFrameRequestId = '';
+        pendingFrameWindow = null;
       });
 
       authContinue.addEventListener('click', async function () {
@@ -125,7 +129,7 @@
           authStatus.textContent = 'تعذر تهيئة خدمة Google. حدّث الصفحة وحاول مجددًا.';
           return;
         }
-        if (!pendingFrameOrigin || !pendingFrameRequestId || !ready) {
+        if (!pendingFrameOrigin || !pendingFrameRequestId || !pendingFrameWindow || !ready) {
           authStatus.textContent = 'انتهت جلسة الطلب. أعد المحاولة من داخل المنصة.';
           return;
         }
@@ -143,16 +147,17 @@
           }
           const idToken = await user.getIdToken(true);
           // لا نرسل نتيجة نافذة قديمة إلى طلب أحدث أو بعد إلغاء الطلب.
-          if (!frame.contentWindow || pendingFrameOrigin !== requestOrigin || pendingFrameRequestId !== requestId) {
+          if (!pendingFrameWindow || pendingFrameOrigin !== requestOrigin || pendingFrameRequestId !== requestId) {
             throw new Error('انتهت جلسة طلب تسجيل الدخول. أعد المحاولة من داخل المنصة.');
           }
-          frame.contentWindow.postMessage({ type: 'TDS_GOOGLE_AUTH_RESULT', idToken: idToken, requestId: requestId }, requestOrigin);
+          pendingFrameWindow.postMessage({ type: 'TDS_GOOGLE_AUTH_RESULT', idToken: idToken, requestId: requestId }, requestOrigin);
           authStatus.textContent = 'تم التحقق. جارٍ إكمال الدخول…';
           try { await firebase.auth().signOut(); } catch (signOutError) { console.warn('Firebase sign-out cleanup failed', signOutError); }
           window.setTimeout(function () {
             authShade.style.display = 'none';
             pendingFrameOrigin = '';
             pendingFrameRequestId = '';
+            pendingFrameWindow = null;
           }, 900);
         } catch (error) {
           console.error('Google sign-in failed', error);
