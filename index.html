@@ -99,12 +99,19 @@
       }, 9000);
 
       window.addEventListener('message', function (event) {
-        // Apps Script يضع صفحة App داخل إطار Google داخلي؛ يصل الطلب من ذلك الإطار إلى نافذة GitHub العليا.
-        // نقبل فقط نطاقات Google الآمنة وطلبًا يحمل معرّفًا عشوائيًا صالحًا، ونرد إلى نافذة المصدر نفسها.
-        if (event.source === window || !isAllowedFrameOrigin(event.origin)) return;
+        // Apps Script قد يضيف إطار Google داخليًا؛ لذلك نرد إلى مصدر الرسالة نفسه، لا إلى iframe الخارجي.
+        if (event.source === window) return;
+        if (!isAllowedFrameOrigin(event.origin)) {
+          console.warn('TDS Google: rejected message origin', event.origin);
+          return;
+        }
         const data = event.data || {};
         if (data.type !== 'TDS_GOOGLE_AUTH_REQUEST') return;
-        if (typeof data.requestId !== 'string' || !/^[a-f0-9]{32}$/i.test(data.requestId)) return;
+        if (typeof data.requestId !== 'string' || !/^[a-f0-9]{32}$/i.test(data.requestId)) {
+          console.warn('TDS Google: rejected invalid request id');
+          return;
+        }
+        console.info('TDS Google: request received from Apps Script frame', event.origin, data.requestId);
         authPurpose = data.purpose === 'register' ? 'register' : 'login';
         pendingFrameOrigin = event.origin;
         pendingFrameRequestId = data.requestId;
@@ -114,7 +121,15 @@
         authStatus.textContent = '';
         authContinue.disabled = false;
         authShade.style.display = 'flex';
-        pendingFrameWindow.postMessage({ type: 'TDS_GOOGLE_AUTH_READY', requestId: pendingFrameRequestId }, pendingFrameOrigin);
+        try {
+          // ACK لا يحمل بيانات اعتماد؛ نرسله إلى نافذة المصدر المحددة مباشرةً.
+          // التطبيق يتحقق كذلك من event.source ومن أصل GitHub قبل قبول الرد.
+          pendingFrameWindow.postMessage({ type: 'TDS_GOOGLE_AUTH_READY', requestId: pendingFrameRequestId }, '*');
+          console.info('TDS Google: READY acknowledgement sent', pendingFrameRequestId);
+        } catch (ackError) {
+          console.error('TDS Google: failed to send READY acknowledgement', ackError);
+          authStatus.textContent = 'تعذر إعادة تأكيد الاتصال بالتطبيق. أعد المحاولة.';
+        }
       });
 
       document.getElementById('authCancel').addEventListener('click', function () {
@@ -151,6 +166,7 @@
             throw new Error('انتهت جلسة طلب تسجيل الدخول. أعد المحاولة من داخل المنصة.');
           }
           pendingFrameWindow.postMessage({ type: 'TDS_GOOGLE_AUTH_RESULT', idToken: idToken, requestId: requestId }, requestOrigin);
+          console.info('TDS Google: authentication result sent to originating frame', requestId);
           authStatus.textContent = 'تم التحقق. جارٍ إكمال الدخول…';
           try { await firebase.auth().signOut(); } catch (signOutError) { console.warn('Firebase sign-out cleanup failed', signOutError); }
           window.setTimeout(function () {
