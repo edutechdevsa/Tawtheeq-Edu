@@ -4,7 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#073b3d">
-  <title>منصة التوثيق الذكي لإنشاء التقارير المدرسية</title>
+  <title>منصة التوثيق الذكي لإنشاء التقارير</title>
+  <meta name="description" content="مساحتك الرقمية لإنشاء التقارير المدرسية وتوثيق الإنجازات ومتابعة الملفات في بيئة ذكية متكاملة.">
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
   <style>
@@ -26,16 +27,85 @@
     .auth-action{display:flex;align-items:center;justify-content:center;gap:8px}
     .auth-cancel{margin-top:10px;border:0;background:transparent;color:#71858a;padding:10px;cursor:pointer;font:inherit}
     .auth-status{font-size:12px;min-height:20px;color:#b33a3a;margin-top:10px}
+    /* [Home v2] الصفحة الرئيسية تظهر فورًا من GitHub، والمنصة تُحمَّل في الخلفية */
+    .home{max-width:1080px;margin:28px auto;padding:0 16px}
+    .hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#08736d,#073b3d);color:#fff;border-radius:24px;padding:26px 28px;box-shadow:0 14px 38px #073b3d20}
+    .hero:after{content:"";position:absolute;inset-inline-start:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,#ffffff1f,transparent 70%);pointer-events:none}
+    .eyebrow{font-size:11px;letter-spacing:1px;color:#e7d7a9;font-weight:bold}
+    .hero h1{font-size:clamp(22px,4vw,32px);margin:10px 0;color:#fff}.hero p{margin:0;color:#e1efea;line-height:1.9;font-size:14px}
+    .home-panel{background:#fff;border:1px solid #e1eae6;border-radius:22px;padding:30px 24px;margin-top:18px;box-shadow:0 10px 30px #073b3d0d;text-align:center}
+    .home-panel h2{margin:0 0 8px;color:#073b3d;font-size:20px}.home-intro{margin:0 0 22px!important}
+    .entry-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+    .entry-card{position:relative;overflow:hidden;min-height:170px;border:1px solid #e1eae6;border-radius:18px;background:linear-gradient(180deg,#fff,#f8fbf9);padding:22px 16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:11px;color:#073b3d;font:inherit;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+    .entry-card:before{content:"";position:absolute;inset-inline:0;top:0;height:4px;background:linear-gradient(90deg,#08736d,#2aa189)}
+    .entry-card.admin:before{background:linear-gradient(90deg,#b8923b,#d8b768)}
+    .entry-card:hover,.entry-card:focus-visible{transform:translateY(-4px);border-color:#9ac9bb;box-shadow:0 12px 28px #073b3d16;outline:none}
+    .entry-icon{width:66px;height:66px;border-radius:20px;display:grid;place-items:center;background:#dff3ed;font-size:32px}
+    .entry-card.admin .entry-icon{background:#f6efdc}
+    .entry-card strong{font-size:17px}.entry-card .desc{font-size:12px;color:#71858a;line-height:1.7}
+    .after{font-size:11px;color:#71858a;font-weight:normal}
+    .support{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin:18px auto 4px;max-width:720px}
+    .support b{width:100%;text-align:center;font-size:12px;color:#71858a}
+    .support a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid #e1eae6;background:#fff;text-decoration:none;font-weight:bold;font-size:13px}
+    .support .wa{color:#16834a}.support .tg{color:#1f78b4}
+    .foot{text-align:center;color:#71858a;font-size:11px;padding:20px}
+    .opening{display:none;position:fixed;inset:0;z-index:15;background:#f4f7f5;align-items:center;justify-content:center;text-align:center;padding:24px}
+    .spin{width:42px;height:42px;border-radius:50%;border:4px solid #dff3ed;border-top-color:#08736d;margin:0 auto 14px;animation:spin 1s linear infinite}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .frame-wrap.parked{display:block!important;position:fixed;inset:0;visibility:hidden;pointer-events:none;z-index:-1}
+    @media(max-width:900px){.entry-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:650px){
+      .home{margin:8px auto;padding:0 8px}.hero{padding:15px 14px;border-radius:17px}.hero h1{font-size:20px;margin:7px 0}.hero p{font-size:12px;line-height:1.7}.eyebrow{font-size:9px}
+      .home-panel{padding:18px 13px;border-radius:15px;margin-top:12px}
+      .entry-grid{grid-template-columns:1fr;gap:11px}
+      .entry-card{min-height:118px;display:grid;grid-template-columns:64px 1fr;grid-template-rows:auto auto;text-align:right;justify-items:start;column-gap:14px;padding:16px}
+      .entry-icon{grid-row:1/3;width:58px;height:58px;border-radius:17px}.entry-card strong{align-self:end}.entry-card .desc{align-self:start}
+    }
   </style>
 </head>
 <body>
-  <main id="loading" class="loading"><section class="card">
-    <div class="mark" aria-hidden="true">✦</div>
-    <h1>منصة التوثيق الذكي لإنشاء التقارير المدرسية</h1>
-    <p>جارٍ تجهيز مساحة المشترك الآمنة…</p>
-    <a class="fallback" id="fallback" href="https://script.google.com/macros/s/AKfycbxKX5LEkDOz_UBuxv6F-nSo_5uzHCKQWAtCIeK-cHio7LAcur3wolbK5kx-WAMZ6ThBIA/exec" target="_blank" rel="noopener">فتح المنصة في نافذة مستقلة</a>
-  </section></main>
-  <main id="frameWrap" class="frame-wrap">
+  <div id="home" class="home">
+    <header class="hero">
+      <div class="eyebrow">SMART DOCUMENTATION PLATFORM</div>
+      <h1>منصة التوثيق الذكي لإنشاء التقارير</h1>
+      <p>مساحتك الرقمية لإنشاء التقارير المدرسية وتوثيق الإنجازات ومتابعة الملفات في بيئة ذكية متكاملة.</p>
+    </header>
+    <section class="home-panel">
+      <h2>مرحبًا بك في منصة التوثيق الذكي</h2>
+      <p class="home-intro">اختر بوابتك للوصول إلى خدمات المنصة</p>
+      <div class="entry-grid">
+        <button class="entry-card" type="button" data-target="login">
+          <span class="entry-icon" aria-hidden="true">👤</span>
+          <strong>تسجيل دخول الأفراد</strong>
+          <span class="desc">مساحتك الخاصة لإنشاء التقارير ومتابعة إنجازاتك والاحتفاظ بملفاتك وشهاداتك.</span>
+        </button>
+        <button class="entry-card" type="button" data-target="register">
+          <span class="entry-icon" aria-hidden="true">✨</span>
+          <strong>إنشاء حساب جديد</strong>
+          <span class="desc">انضم إلى منصة التوثيق الذكي، واختر نوع حسابك وابدأ رحلتك في التوثيق المدرسي.</span>
+        </button>
+        <button class="entry-card" type="button" data-target="school">
+          <span class="entry-icon" aria-hidden="true">🏫</span>
+          <strong>بوابة المدرسة <small class="after">(بعد التسجيل)</small></strong>
+          <span class="desc">بوابتك الإدارية لإدارة حساب المدرسة بعد التسجيل وتفعيل المعلمين ومتابعة التقارير والإنجازات المدرسية.</span>
+        </button>
+        <button class="entry-card admin" type="button" data-target="admin">
+          <span class="entry-icon" aria-hidden="true">🛡️</span>
+          <strong>إدارة المنصة</strong>
+          <span class="desc">بوابة الإدارة العامة لإدارة الحسابات والاشتراكات والخدمات والإعدادات والإشراف على المنصة.</span>
+        </button>
+      </div>
+      <a class="fallback" id="fallback" href="https://script.google.com/macros/s/AKfycbxKX5LEkDOz_UBuxv6F-nSo_5uzHCKQWAtCIeK-cHio7LAcur3wolbK5kx-WAMZ6ThBIA/exec" target="_blank" rel="noopener">تأخر التحميل؟ افتح المنصة في نافذة مستقلة</a>
+    </section>
+    <div class="support">
+      <b>تحتاج مساعدة؟ فريق الدعم الفني جاهز لخدمتك</b>
+      <a class="wa" href="https://wa.me/966537131170?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%AD%D8%AA%D8%A7%D8%AC%20%D9%85%D8%B3%D8%A7%D8%B9%D8%AF%D8%A9%20%D9%81%D9%8A%20%D9%85%D9%86%D8%B5%D8%A9%20%D8%A7%D9%84%D8%AA%D9%88%D8%AB%D9%8A%D9%82%20%D8%A7%D9%84%D8%B0%D9%83%D9%8A" target="_blank" rel="noopener noreferrer">واتساب الدعم الفني</a>
+      <a class="tg" href="https://t.me/edu_tech_dev" target="_blank" rel="noopener noreferrer">قناة المنصة على تلجرام</a>
+    </div>
+    <div class="foot">منصة التوثيق الذكي لإنشاء التقارير</div>
+  </div>
+  <div id="opening" class="opening" aria-live="polite"><div><div class="spin" aria-hidden="true"></div><p>جارٍ فتح المنصة…</p></div></div>
+  <main id="frameWrap" class="frame-wrap parked">
     <iframe id="tdsApp" title="منصة التوثيق الذكي" src="https://script.google.com/macros/s/AKfycbxKX5LEkDOz_UBuxv6F-nSo_5uzHCKQWAtCIeK-cHio7LAcur3wolbK5kx-WAMZ6ThBIA/exec" allow="clipboard-read; clipboard-write" referrerpolicy="strict-origin-when-cross-origin"></iframe>
   </main>
   <div id="authShade" class="auth-shade" role="dialog" aria-modal="true" aria-labelledby="authTitle">
@@ -52,7 +122,8 @@
       'use strict';
       const frame = document.getElementById('tdsApp');
       const frameWrap = document.getElementById('frameWrap');
-      const loading = document.getElementById('loading');
+      const home = document.getElementById('home');
+      const opening = document.getElementById('opening');
       const fallback = document.getElementById('fallback');
       const authShade = document.getElementById('authShade');
       const authStatus = document.getElementById('authStatus');
@@ -89,14 +160,62 @@
         } catch (error) { return false; }
       }
 
+      // [Home v2] الرئيسية من GitHub: تظهر فورًا، والمنصة تُحمَّل خلفها. عند اختيار بطاقة نُظهر المنصة
+      // ونطلب منها فتح البوابة المختارة. الرسائل لا تحمل بيانات دخول.
+      let appWindow = null, appOrigin = '', legacyApp = false, pendingTarget = '', showing = false;
+      const TARGETS = ['login', 'register', 'school', 'admin'];
+      function showFrame() {
+        showing = true;
+        home.style.display = 'none';
+        frameWrap.classList.remove('parked');
+        frameWrap.style.display = 'block';
+        window.scrollTo(0, 0);
+      }
+      function showHome() {
+        showing = false; pendingTarget = '';
+        opening.style.display = 'none';
+        frameWrap.classList.add('parked');
+        home.style.display = 'block';
+        window.scrollTo(0, 0);
+      }
+      function sendOpen(target) {
+        try { appWindow.postMessage({ type: 'TDS_PORTAL_OPEN', target: target }, appOrigin); } catch (e) { console.warn('TDS portal: open failed', e); }
+        // نترك للمنصة لحظة لتفتح النافذة المطلوبة قبل إظهارها، فلا تظهر الرئيسية القديمة.
+        window.setTimeout(function () { opening.style.display = 'none'; showFrame(); }, 250);
+      }
+      function openTarget(target) {
+        if (TARGETS.indexOf(target) === -1) return;
+        if (appWindow) { opening.style.display = 'flex'; sendOpen(target); return; }
+        if (legacyApp) { showFrame(); return; } // نسخة App.html قديمة: نعرضها كما هي
+        pendingTarget = target; opening.style.display = 'flex';
+      }
+      Array.prototype.forEach.call(document.querySelectorAll('[data-target]'), function (btn) {
+        btn.addEventListener('click', function () { openTarget(btn.getAttribute('data-target')); });
+      });
+      window.addEventListener('message', function (event) {
+        if (event.source === window || !isAllowedFrameOrigin(event.origin)) return;
+        const data = event.data || {};
+        if (data.type === 'TDS_PORTAL_READY') {
+          appWindow = event.source; appOrigin = event.origin; legacyApp = false;
+          if (pendingTarget) { const t = pendingTarget; pendingTarget = ''; sendOpen(t); }
+          return;
+        }
+        if (!appWindow || event.source !== appWindow) return;
+        if (data.type === 'TDS_PORTAL_HOME') { if (showing) showHome(); return; }
+        if (data.type === 'TDS_PORTAL_SHOW') { pendingTarget = ''; opening.style.display = 'none'; showFrame(); }
+      });
       frame.addEventListener('load', function () {
         ready = true;
-        loading.style.display = 'none';
-        frameWrap.style.display = 'block';
+        // إن لم تُعلن المنصة جاهزيتها خلال 4 ثوانٍ فهي نسخة قديمة: نعرضها مباشرة عند الطلب.
+        window.setTimeout(function () {
+          if (appWindow) return;
+          legacyApp = true;
+          if (pendingTarget) { pendingTarget = ''; opening.style.display = 'none'; showFrame(); }
+        }, 4000);
       });
       window.setTimeout(function () {
         if (!ready) fallback.style.display = 'inline-block';
-      }, 9000);
+      }, 12000);
 
       window.addEventListener('message', function (event) {
         // Apps Script قد يضيف إطار Google داخليًا؛ لذلك نرد إلى مصدر الرسالة نفسه، لا إلى iframe الخارجي.
