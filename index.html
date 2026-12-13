@@ -53,6 +53,15 @@
     .spin{width:42px;height:42px;border-radius:50%;border:4px solid #dff3ed;border-top-color:#08736d;margin:0 auto 14px;animation:spin 1s linear infinite}
     @keyframes spin{to{transform:rotate(360deg)}}
     .frame-wrap.parked{display:block!important;position:fixed;inset:0;visibility:hidden;pointer-events:none;z-index:-1}
+    /* [OpenRetry] بطاقة تعذّر الفتح: تظهر بدل صفحة Google «يتعذر فتح الملف» */
+    .retry-shade{display:none;position:fixed;inset:0;z-index:18;background:#f4f7f5;align-items:center;justify-content:center;padding:20px;overflow:auto}
+    .retry-box{width:min(100%,460px);background:#fff;border:1px solid #e1eae6;border-radius:22px;padding:26px 22px;box-shadow:0 12px 36px #073b3d14;text-align:center}
+    .retry-box h2{margin:0 0 8px;color:#073b3d;font-size:19px}.retry-box p{margin:0 0 16px;font-size:13px}
+    .retry-btn{display:block;width:100%;min-height:46px;border-radius:12px;border:0;background:#08736d;color:#fff;font:inherit;font-weight:bold;cursor:pointer;margin-top:10px;text-decoration:none;line-height:46px}
+    .retry-btn.alt{background:#fff;color:#08736d;border:1px solid #cfe3dc}
+    .retry-btn.plain{background:transparent;color:#71858a;border:0;font-weight:normal;min-height:38px;line-height:38px}
+    .retry-tips{text-align:right;background:#f8fbf9;border:1px solid #e1eae6;border-radius:14px;padding:12px 14px;margin-top:14px;font-size:12px;color:#4d6469;line-height:1.9}
+    .retry-tips b{color:#073b3d}
     @media(max-width:900px){.entry-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
     @media(max-width:650px){
       .home{margin:8px auto;padding:0 8px}.hero{padding:15px 14px;border-radius:17px}.hero h1{font-size:20px;margin:7px 0}.hero p{font-size:12px;line-height:1.7}.eyebrow{font-size:9px}
@@ -108,6 +117,17 @@
   <main id="frameWrap" class="frame-wrap parked">
     <iframe id="tdsApp" title="منصة التوثيق الذكي" src="https://script.google.com/macros/s/AKfycbxKX5LEkDOz_UBuxv6F-nSo_5uzHCKQWAtCIeK-cHio7LAcur3wolbK5kx-WAMZ6ThBIA/exec" allow="clipboard-read; clipboard-write" referrerpolicy="strict-origin-when-cross-origin"></iframe>
   </main>
+  <div id="retryShade" class="retry-shade" role="alertdialog" aria-modal="true" aria-labelledby="retryTitle">
+    <section class="retry-box">
+      <div class="mark" aria-hidden="true">🔄</div>
+      <h2 id="retryTitle">تعذّر فتح المنصة هذه المرة</h2>
+      <p>خوادم Google لم تستجب كما يجب. هذا عارض مؤقت، وبياناتك سليمة.</p>
+      <button id="retryAgain" class="retry-btn" type="button">إعادة المحاولة</button>
+      <a id="retryDirect" class="retry-btn alt" href="#" target="_blank" rel="noopener">فتح في نافذة مستقلة</a>
+      <button id="retryShow" class="retry-btn plain" type="button">عرض الصفحة كما هي</button>
+      <div class="retry-tips"><b>إن تكرر الأمر:</b><br>• إذا كان في المتصفح أكثر من حساب Google، افتح المنصة في نافذة خاصة (التصفح المتخفي)، أو اجعل حسابًا واحدًا فقط مسجّلًا.<br>• افتح المنصة من هذا الرابط دائمًا، لا من سجل المتصفح أو رابط محفوظ لصفحة داخلية.</div>
+    </section>
+  </div>
   <div id="authShade" class="auth-shade" role="dialog" aria-modal="true" aria-labelledby="authTitle">
     <section class="auth-box">
       <h2 id="authTitle">تسجيل الدخول باستخدام Google</h2>
@@ -163,6 +183,10 @@
       // [Home v2] الرئيسية من GitHub: تظهر فورًا، والمنصة تُحمَّل خلفها. عند اختيار بطاقة نُظهر المنصة
       // ونطلب منها فتح البوابة المختارة. الرسائل لا تحمل بيانات دخول.
       let appWindow = null, appOrigin = '', legacyApp = false, pendingTarget = '', showing = false;
+      // [OpenRetry] رابط ملف الإنجاز عبر البوابة: ?pf=رمز (24 حرفًا/رقمًا) يفتح الملف مباشرة مع إعادة المحاولة التلقائية.
+      const pfSlug = (function () {
+        try { const v = new URLSearchParams(window.location.search).get('pf') || ''; return /^[A-Za-z0-9]{24}$/.test(v) ? v : ''; } catch (e) { return ''; }
+      })();
       const TARGETS = ['login', 'register', 'school', 'admin'];
       function showFrame() {
         showing = true;
@@ -197,6 +221,7 @@
         const data = event.data || {};
         if (data.type === 'TDS_PORTAL_READY') {
           appWindow = event.source; appOrigin = event.origin; legacyApp = false;
+          onAppReady();
           if (pendingTarget) { const t = pendingTarget; pendingTarget = ''; sendOpen(t); }
           return;
         }
@@ -204,18 +229,75 @@
         if (data.type === 'TDS_PORTAL_HOME') { if (showing) showHome(); return; }
         if (data.type === 'TDS_PORTAL_SHOW') { pendingTarget = ''; opening.style.display = 'none'; showFrame(); }
       });
+      // [OpenRetry] أحيانًا تعرض Google داخل الإطار صفحة «عذرًا، يتعذر فتح الملف في الوقت الحالي»
+      // (تحويلة حسابات متعددة /u/1/ أو عارض مؤقت). تلك الصفحة لا ترسل TDS_PORTAL_READY،
+      // فنعيد تحميل الإطار تلقائيًا في الخلفية، ثم نعرض بطاقة واضحة بدل صفحة Google.
+      const EXEC_URL = 'https://script.google.com/macros/s/AKfycbxKX5LEkDOz_UBuxv6F-nSo_5uzHCKQWAtCIeK-cHio7LAcur3wolbK5kx-WAMZ6ThBIA/exec';
+      const READY_WAIT_MS = 10000, LOAD_WAIT_MS = 25000, AUTO_RETRIES = 2;
+      const retryShade = document.getElementById('retryShade');
+      const retryDirect = document.getElementById('retryDirect');
+      let attempt = 0, attemptTimer = 0, failedShown = false;
+      function execUrl(bust) {
+        const q = [];
+        if (pfSlug) q.push('pf=' + encodeURIComponent(pfSlug));
+        if (bust) q.push('_r=' + Date.now().toString(36));
+        return EXEC_URL + (q.length ? '?' + q.join('&') : '');
+      }
+      retryDirect.href = execUrl(false);
+      if (pfSlug) frame.src = execUrl(false);
+      fallback.href = execUrl(false);
+      function armTimer(ms) {
+        window.clearTimeout(attemptTimer);
+        attemptTimer = window.setTimeout(onNoReady, ms);
+      }
+      function reloadFrame() {
+        attempt++;
+        appWindow = null; appOrigin = ''; ready = false;
+        console.warn('TDS portal: reloading app frame, attempt', attempt);
+        frame.src = execUrl(true);
+        armTimer(LOAD_WAIT_MS);
+      }
+      function onNoReady() {
+        if (appWindow) return;
+        if (attempt < AUTO_RETRIES) { reloadFrame(); return; }
+        showFailure();
+      }
+      function showFailure() {
+        failedShown = true;
+        opening.style.display = 'none';
+        retryShade.style.display = 'flex';
+        fallback.style.display = 'inline-block';
+      }
+      function hideFailure() { failedShown = false; retryShade.style.display = 'none'; }
+      document.getElementById('retryAgain').addEventListener('click', function () {
+        hideFailure();
+        if (pfSlug || pendingTarget || showing) opening.style.display = 'flex';
+        attempt = 0; reloadFrame();
+      });
+      document.getElementById('retryShow').addEventListener('click', function () {
+        // للحالات النادرة (نسخة App.html قديمة لا ترسل الجاهزية): نعرض الإطار كما هو.
+        hideFailure(); legacyApp = true; pendingTarget = ''; opening.style.display = 'none'; showFrame();
+      });
+      function onAppReady() {
+        window.clearTimeout(attemptTimer);
+        if (failedShown) hideFailure();
+        if (pfSlug) { opening.style.display = 'none'; showFrame(); }
+      }
       frame.addEventListener('load', function () {
         ready = true;
-        // إن لم تُعلن المنصة جاهزيتها خلال 4 ثوانٍ فهي نسخة قديمة: نعرضها مباشرة عند الطلب.
-        window.setTimeout(function () {
-          if (appWindow) return;
-          legacyApp = true;
-          if (pendingTarget) { pendingTarget = ''; opening.style.display = 'none'; showFrame(); }
-        }, 4000);
+        if (!appWindow) armTimer(READY_WAIT_MS);
       });
-      window.setTimeout(function () {
-        if (!ready) fallback.style.display = 'inline-block';
-      }, 12000);
+      armTimer(LOAD_WAIT_MS);
+      // العودة بزر «رجوع» من صفحة أخرى: إن أعاد المتصفح الصفحة من الذاكرة دون منصة جاهزة نعيد التحميل.
+      window.addEventListener('pageshow', function (ev) {
+        if (ev.persisted && !appWindow) { attempt = 0; reloadFrame(); }
+      });
+      if (pfSlug) {
+        document.title = 'ملف الإنجاز - منصة التوثيق الذكي';
+        home.style.display = 'none';
+        opening.querySelector('p').textContent = 'جارٍ فتح ملف الإنجاز…';
+        opening.style.display = 'flex';
+      }
 
       window.addEventListener('message', function (event) {
         // Apps Script قد يضيف إطار Google داخليًا؛ لذلك نرد إلى مصدر الرسالة نفسه، لا إلى iframe الخارجي.
