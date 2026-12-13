@@ -115,7 +115,7 @@
   </div>
   <div id="opening" class="opening" aria-live="polite"><div><div class="spin" aria-hidden="true"></div><p>جارٍ فتح المنصة…</p></div></div>
   <main id="frameWrap" class="frame-wrap parked">
-    <iframe id="tdsApp" title="منصة التوثيق الذكي" src="https://script.google.com/macros/s/AKfycbxKX5LEkDOz_UBuxv6F-nSo_5uzHCKQWAtCIeK-cHio7LAcur3wolbK5kx-WAMZ6ThBIA/exec" allow="clipboard-read; clipboard-write" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    <iframe id="tdsApp" title="منصة التوثيق الذكي" allow="clipboard-read; clipboard-write" referrerpolicy="strict-origin-when-cross-origin"></iframe>
   </main>
   <div id="retryShade" class="retry-shade" role="alertdialog" aria-modal="true" aria-labelledby="retryTitle">
     <section class="retry-box">
@@ -172,6 +172,11 @@
         console.error('Firebase initialization failed', error);
       }
 
+      // [MobileDirect] الواجهة قد تعمل داخل إطار srcdoc من GitHub نفسها: نقبل رسائله فقط إن جاءت من إطارنا بالتحديد.
+      function isAppMessage(event) {
+        if (isAllowedFrameOrigin(event.origin)) return true;
+        return event.origin === window.location.origin && !!frame && event.source === frame.contentWindow;
+      }
       function isAllowedFrameOrigin(origin) {
         try {
           const url = new URL(origin);
@@ -217,7 +222,7 @@
         btn.addEventListener('click', function () { openTarget(btn.getAttribute('data-target')); });
       });
       window.addEventListener('message', function (event) {
-        if (event.source === window || !isAllowedFrameOrigin(event.origin)) return;
+        if (event.source === window || !isAppMessage(event)) return;
         const data = event.data || {};
         if (data.type === 'TDS_PORTAL_READY') {
           appWindow = event.source; appOrigin = event.origin; legacyApp = false;
@@ -244,7 +249,6 @@
         return EXEC_URL + (q.length ? '?' + q.join('&') : '');
       }
       retryDirect.href = execUrl(false);
-      if (pfSlug) frame.src = execUrl(false);
       fallback.href = execUrl(false);
       function armTimer(ms) {
         window.clearTimeout(attemptTimer);
@@ -254,11 +258,14 @@
         attempt++;
         appWindow = null; appOrigin = ''; ready = false;
         console.warn('TDS portal: reloading app frame, attempt', attempt);
+        directMode = false;
+        frame.removeAttribute('srcdoc');
         frame.src = execUrl(true);
         armTimer(LOAD_WAIT_MS);
       }
       function onNoReady() {
         if (appWindow) return;
+        if (directMode) { console.warn('TDS portal: direct mode not ready, switching to classic'); attempt = 0; reloadFrame(); return; }
         if (attempt < AUTO_RETRIES) { reloadFrame(); return; }
         showFailure();
       }
@@ -272,7 +279,7 @@
       document.getElementById('retryAgain').addEventListener('click', function () {
         hideFailure();
         if (pfSlug || pendingTarget || showing) opening.style.display = 'flex';
-        attempt = 0; reloadFrame();
+        attempt = 0; startDirect();
       });
       document.getElementById('retryShow').addEventListener('click', function () {
         // للحالات النادرة (نسخة App.html قديمة لا ترسل الجاهزية): نعرض الإطار كما هو.
@@ -287,10 +294,71 @@
         ready = true;
         if (!appWindow) armTimer(READY_WAIT_MS);
       });
-      armTimer(LOAD_WAIT_MS);
+      // ================= [MobileDirect] =================
+      // الطريقة الأساسية الآن: الواجهة تُجلب نصًا من الخادم وتُعرض من GitHub نفسها، والاتصال بالخادم بطلبات بيانات
+      // بلا ملفات تعريف Google (credentials: omit). لذلك لا تمر بصفحة Apps Script ولا بتحويلات الحسابات المتعددة
+      // التي تسبب «يتعذر فتح الملف» على الجوال. عند أي تعذر نعود تلقائيًا للطريقة السابقة (الإطار + إعادة المحاولة).
+      let directMode = false;
+      const CACHE_V = 'tdsAppV', CACHE_H = 'tdsAppHtml';
+      const SHIM_JS = '(function(){var API=' + JSON.stringify(EXEC_URL) + ';' +
+        'var NET="تعذر الاتصال بخادم المنصة. تحقق من الإنترنت ثم حاول مجددًا.";' +
+        'function call(fn,args,ok,fail,uo){fetch(API,{method:"POST",credentials:"omit",redirect:"follow",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({tdsapi:1,fn:fn,args:args})})' +
+        '.then(function(r){return r.text();}).then(function(t){var d;try{d=JSON.parse(t);}catch(e){d=null;}' +
+        'if(d&&d.ok){if(ok)ok(d.r,uo);return;}var er=new Error((d&&(d.error||d.message))||NET);if(fail)fail(er,uo);else console.error(er);})' +
+        '.catch(function(e){console.error("TDS api",fn,e);if(fail)fail(new Error(NET),uo);});}' +
+        'function runner(ok,fail,uo){return new Proxy({},{get:function(_,k){if(k==="withSuccessHandler")return function(h){return runner(h,fail,uo);};' +
+        'if(k==="withFailureHandler")return function(h){return runner(ok,h,uo);};if(k==="withUserObject")return function(o){return runner(ok,fail,o);};' +
+        'if(typeof k!=="string"||k==="then")return undefined;return function(){call(k,Array.prototype.slice.call(arguments),ok,fail,uo);};}});}' +
+        'window.google={script:{run:runner(null,null,undefined),host:{close:function(){},setHeight:function(){},setWidth:function(){},editor:{focus:function(){}}}}};' +
+        'window.TDS_DIRECT=true;})();';
+      const SHIM = '<script>' + SHIM_JS + '<\/script>';
+      // نفس الجسر على صفحة GitHub أيضًا: إن استدعت صفحة داخلية (مثل نظام الشهادات) الخادم عبر النافذة العليا يبقى يعمل.
+      if (!window.google) { try { new Function(SHIM_JS)(); } catch (e) { console.warn('TDS portal: shim', e); } }
+      function withShim(html) {
+        return /<head(\s[^>]*)?>/i.test(html) ? html.replace(/<head(\s[^>]*)?>/i, function (m) { return m + SHIM; }) : SHIM + html;
+      }
+      function lsGet(k) { try { return window.localStorage.getItem(k) || ''; } catch (e) { return ''; } }
+      function lsSet(k, v) { try { window.localStorage.setItem(k, v); } catch (e) { /* مساحة ممتلئة: لا مشكلة */ } }
+      function apiGet(query, timeoutMs) {
+        const ctl = ('AbortController' in window) ? new AbortController() : null;
+        const t = window.setTimeout(function () { if (ctl) ctl.abort(); }, timeoutMs);
+        return fetch(EXEC_URL + '?' + query, {method: 'GET', credentials: 'omit', redirect: 'follow', cache: 'no-store', signal: ctl ? ctl.signal : undefined})
+          .then(function (r) { return r.text(); })
+          .then(function (txt) { window.clearTimeout(t); return JSON.parse(txt); })
+          .catch(function (e) { window.clearTimeout(t); throw e; });
+      }
+      function mountDirect(html) {
+        directMode = true; attempt = 0;
+        appWindow = null; appOrigin = ''; ready = false;
+        frame.removeAttribute('src');
+        frame.srcdoc = withShim(html);
+        armTimer(LOAD_WAIT_MS);
+      }
+      function startDirect() {
+        if (!('fetch' in window) || !('Proxy' in window) || !('srcdoc' in frame)) { attempt = 0; reloadFrame(); return; }
+        window.clearTimeout(attemptTimer);
+        const haveV = pfSlug ? '' : lsGet(CACHE_V), haveH = haveV ? lsGet(CACHE_H) : '';
+        const q = pfSlug ? 'tdsapi=pf&pf=' + encodeURIComponent(pfSlug) : 'tdsapi=app' + (haveH ? '&have=' + haveV : '');
+        const tryOnce = function (n) {
+          return apiGet(q + '&_r=' + Date.now().toString(36), 25000).catch(function (e) { if (n > 0) return tryOnce(n - 1); throw e; });
+        };
+        tryOnce(1).then(function (d) {
+          if (!d || !d.ok) throw new Error(d && d.off ? 'api off' : 'api not ok');
+          let html = d.html;
+          if (d.same && haveH) html = haveH;
+          if (!html) throw new Error('empty');
+          if (!pfSlug && d.html && d.v) { lsSet(CACHE_H, d.html); lsSet(CACHE_V, d.v); }
+          mountDirect(html);
+        }).catch(function (e) {
+          console.warn('TDS portal: direct mode unavailable, using classic frame', e && e.message);
+          attempt = 0; reloadFrame();
+        });
+      }
+      // للرجوع اليدوي للطريقة السابقة على جهاز معيّن: أضف ?classic=1 إلى الرابط.
+      if (/[?&]classic=1\b/.test(window.location.search)) { attempt = 0; reloadFrame(); } else { startDirect(); }
       // العودة بزر «رجوع» من صفحة أخرى: إن أعاد المتصفح الصفحة من الذاكرة دون منصة جاهزة نعيد التحميل.
       window.addEventListener('pageshow', function (ev) {
-        if (ev.persisted && !appWindow) { attempt = 0; reloadFrame(); }
+        if (ev.persisted && !appWindow) startDirect();
       });
       if (pfSlug) {
         document.title = 'ملف الإنجاز - منصة التوثيق الذكي';
@@ -302,7 +370,7 @@
       window.addEventListener('message', function (event) {
         // Apps Script قد يضيف إطار Google داخليًا؛ لذلك نرد إلى مصدر الرسالة نفسه، لا إلى iframe الخارجي.
         if (event.source === window) return;
-        if (!isAllowedFrameOrigin(event.origin)) {
+        if (!isAppMessage(event)) {
           console.warn('TDS Google: rejected message origin', event.origin);
           return;
         }
