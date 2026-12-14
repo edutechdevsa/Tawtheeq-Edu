@@ -313,6 +313,8 @@
       }
       function onNoReady() {
         if (appWindow) return;
+        // [FastOpen] النسخة المحفوظة لم تعمل: نمسحها ونجلب نسخة جديدة من الخادم قبل اللجوء للطريقة السابقة.
+        if (directMode && mountedFromCache) { console.warn('TDS portal: cached app not ready, fetching fresh'); mountedFromCache = false; lsSet(CACHE_V, ''); startDirect(true); return; }
         if (directMode) { console.warn('TDS portal: direct mode not ready, switching to classic'); attempt = 0; reloadFrame(); return; }
         if (attempt < AUTO_RETRIES) { reloadFrame(); return; }
         showFailure();
@@ -327,7 +329,7 @@
       document.getElementById('retryAgain').addEventListener('click', function () {
         hideFailure();
         if (pfSlug || pendingTarget || showing) opening.style.display = 'flex';
-        attempt = 0; startDirect();
+        attempt = 0; startDirect(true);
       });
       document.getElementById('retryShow').addEventListener('click', function () {
         // للحالات النادرة (نسخة App.html قديمة لا ترسل الجاهزية): نعرض الإطار كما هو.
@@ -382,10 +384,50 @@
         frame.srcdoc = withShim(html);
         armTimer(LOAD_WAIT_MS);
       }
-      function startDirect() {
+      // [FastOpen] الواجهة المحفوظة في الجهاز تُعرض فورًا، والتحقق من وجود نسخة أحدث يتم في الخلفية
+      // (كان الفتح ينتظر رد الخادم 3–6 ثوانٍ قبل عرض نفس النسخة المحفوظة). عند وجود نسخة أحدث:
+      // إن لم يدخل المستخدم بعد تُبدَّل بصمت، وإلا يظهر شريط «تحديث جديد متاح».
+      // الإيقاف على جهاز معيّن: ?fresh=1 (يعود للطريقة السابقة: ينتظر الخادم أولًا).
+      let mountedFromCache = false;
+      const noFastOpen = /[?&]fresh=1\b/.test(window.location.search);
+      function showUpdateBar() {
+        let bar = document.getElementById('tdsUpdBar');
+        if (!bar) {
+          bar = document.createElement('div'); bar.id = 'tdsUpdBar';
+          bar.setAttribute('role', 'status');
+          bar.style.cssText = 'position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;display:flex;gap:10px;align-items:center;justify-content:space-between;background:#0f5c55;color:#fff;border-radius:14px;padding:10px 14px;box-shadow:0 8px 24px rgba(0,0,0,.25);font-family:inherit;font-size:14px;font-weight:600;line-height:1.5;max-width:520px;margin:0 auto;direction:rtl';
+          const t = document.createElement('span'); t.textContent = 'تحديث جديد للمنصة متاح.';
+          const b = document.createElement('button'); b.type = 'button'; b.textContent = 'تحديث الآن';
+          b.style.cssText = 'border:0;border-radius:10px;padding:7px 14px;background:#d4a62a;color:#1b1b1b;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer';
+          const x = document.createElement('button'); x.type = 'button'; x.setAttribute('aria-label', 'إغلاق'); x.textContent = '×';
+          x.style.cssText = 'border:0;background:transparent;color:#fff;font-family:inherit;font-size:20px;font-weight:700;line-height:1;cursor:pointer;padding:0 4px';
+          b.addEventListener('click', function () { bar.remove(); window.location.reload(); });
+          x.addEventListener('click', function () { bar.remove(); });
+          bar.appendChild(t); bar.appendChild(b); bar.appendChild(x); document.body.appendChild(bar);
+        }
+      }
+      function revalidate(haveV) {
+        apiGet('tdsapi=app&have=' + haveV + '&_r=' + Date.now().toString(36), 25000).then(function (d) {
+          if (!d) return;
+          if (d.off) { console.warn('TDS portal: api off, switching to classic'); attempt = 0; reloadFrame(); return; }
+          if (!d.ok || d.same || !d.html || !d.v) return;
+          lsSet(CACHE_H, d.html); lsSet(CACHE_V, d.v);
+          // لم يفتح المستخدم أي بوابة بعد: نبدّل للنسخة الجديدة بصمت.
+          if (!showing && !pendingTarget && !failedShown) { mountedFromCache = false; mountDirect(d.html); return; }
+          showUpdateBar();
+        }).catch(function (e) { console.warn('TDS portal: background check failed', e && e.message); });
+      }
+      function startDirect(skipCache) {
         if (!('fetch' in window) || !('Proxy' in window) || !('srcdoc' in frame)) { attempt = 0; reloadFrame(); return; }
         window.clearTimeout(attemptTimer);
         const haveV = pfSlug ? '' : lsGet(CACHE_V), haveH = haveV ? lsGet(CACHE_H) : '';
+        if (!pfSlug && !skipCache && !noFastOpen && haveV && haveH) {
+          mountedFromCache = true;
+          mountDirect(haveH);
+          revalidate(haveV);
+          return;
+        }
+        mountedFromCache = false;
         const q = pfSlug ? 'tdsapi=pf&pf=' + encodeURIComponent(pfSlug) : 'tdsapi=app' + (haveH ? '&have=' + haveV : '');
         const tryOnce = function (n) {
           return apiGet(q + '&_r=' + Date.now().toString(36), 25000).catch(function (e) { if (n > 0) return tryOnce(n - 1); throw e; });
