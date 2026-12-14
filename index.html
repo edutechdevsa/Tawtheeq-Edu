@@ -4,10 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#073b3d">
-  <title>منصة التوثيق الذكي لإنشاء التقارير</title>
-  <meta name="description" content="مساحتك الرقمية لإنشاء التقارير المدرسية وتوثيق الإنجازات ومتابعة الملفات في بيئة ذكية متكاملة.">
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <title>منصة التوثيق الذكي</title>
+  <link rel="icon" type="image/png" href="data:image/png;base64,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">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="description" content="تقاريرك وإنجازاتك المدرسية… في مكان واحد، بلمسة ذكية. تقارير مدرسية، ملف إنجاز، شهادات، وحسابات مدارس.">
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js" defer></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js" defer></script>
   <style>
     *{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Tahoma,Arial,sans-serif;background:#f4f7f5;color:#18343a}
     .loading{min-height:100vh;display:grid;place-items:center;padding:24px;text-align:center}
@@ -70,31 +72,76 @@
       .entry-card{min-height:118px;display:grid;grid-template-columns:64px 1fr;grid-template-rows:auto auto;text-align:right;justify-items:start;column-gap:14px;padding:16px}
       .entry-icon{grid-row:1/3;width:58px;height:58px;border-radius:17px}.entry-card strong{align-self:end}.entry-card .desc{align-self:start}
     }
+/* [ProIcons] أيقونات SVG موحدة بهوية المنصة — تظهر متطابقة على كل الأجهزة (بلا مكتبات أو صور) */
+.tds-ic{width:66%;height:66%;display:block;overflow:visible;position:relative;z-index:1}
+.tds-ic .f{fill:currentColor;fill-opacity:.16}.tds-ic .g{stroke:#f2d27f}.tds-ic .gf{fill:#f2d27f;stroke:none}.tds-ic .gs{fill:#f2d27f;fill-opacity:.35}
+.entry-icon,.hp-choice-ico,.mark{position:relative;color:#fff;background:linear-gradient(145deg,#14a594 0%,#08736d 50%,#064a4c 100%);box-shadow:0 10px 20px -8px #08736d99,inset 0 1px 0 #ffffff45,inset 0 -3px 8px #00000024;transition:transform .28s cubic-bezier(.2,.8,.2,1.2),box-shadow .28s ease}
+.entry-icon:after,.hp-choice-ico:after,.mark:after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(120% 75% at 28% 0%,#ffffff38,transparent 58%);pointer-events:none}
+.hp-choice-school .hp-choice-ico{background:linear-gradient(145deg,#0f7f77 0%,#0a5457 50%,#062f31 100%);box-shadow:0 10px 20px -8px #073b3d99,inset 0 0 0 1px #e7c46a55,inset 0 -3px 8px #00000024}
+.hp-card.hp-admin .entry-icon{background:linear-gradient(145deg,#ddb965 0%,#b8923b 50%,#87661f 100%);box-shadow:0 10px 20px -8px #b8923b99,inset 0 1px 0 #ffffff55}
+.hp-card.hp-admin .tds-ic .g{stroke:#fff}
+.entry-card:hover .entry-icon,.entry-card:focus-visible .entry-icon,.hp-choice:hover .hp-choice-ico,.hp-choice:focus-visible .hp-choice-ico{transform:translateY(-2px) rotate(-5deg) scale(1.05);box-shadow:0 14px 24px -8px #08736db3,inset 0 1px 0 #ffffff45}
+.sc-type-btn .sc-ico{color:var(--green,#08736d);transition:background .2s ease,color .2s ease}
+.sc-type-btn .sc-ico .tds-ic .g{stroke:var(--gold,#b8923b)}.sc-type-btn .sc-ico .tds-ic .gf{fill:var(--gold,#b8923b)}
+.sc-type-btn[aria-pressed="true"] .sc-ico{color:#fff;background:linear-gradient(145deg,#14a594,#08736d 50%,#064a4c)}
+.sc-type-btn[aria-pressed="true"] .sc-ico .tds-ic .g{stroke:#f2d27f}.sc-type-btn[aria-pressed="true"] .sc-ico .tds-ic .gf{fill:#f2d27f}
+@media (prefers-reduced-motion:reduce){.entry-icon,.hp-choice-ico{transition:none}.entry-card:hover .entry-icon,.hp-choice:hover .hp-choice-ico{transform:none}}
+/* [BrandHeader] هوية الهيدر: شعار في مربع أبيض بحلقة ذهبية + طبقات ضوء ونقاط خفيفة + خط ذهبي سفلي + عنوان مختصر (صورة مضمّنة ~5 ك.ب، CSS فقط، بلا مكتبات أو خطوط) */
+.hero{isolation:isolate;padding:30px 32px 32px;background:
+ linear-gradient(90deg,transparent 4%,#e7d7a9b3 50%,transparent 96%) bottom/100% 1.5px no-repeat,
+ radial-gradient(70% 120% at 100% 0%,#1ca08f66,transparent 60%),
+ radial-gradient(55% 90% at 0% 100%,#c9a24d33,transparent 65%),
+ linear-gradient(135deg,#08736d 0%,#075a59 45%,#073b3d 100%)}
+.hero:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(#ffffff2e 1px,transparent 1.3px);background-size:16px 16px;-webkit-mask-image:linear-gradient(to right,#000 0%,transparent 55%);mask-image:linear-gradient(to right,#000 0%,transparent 55%)}
+.hero-brand{position:relative;display:flex;align-items:center;gap:22px}
+.hero-logo{position:relative;flex:0 0 auto;width:92px;height:92px;border-radius:24px;background:linear-gradient(180deg,#fff,#f7f5ee);padding:8px;display:grid;place-items:center;box-shadow:0 0 0 1.5px #e7d7a9,0 0 0 7px #ffffff14,0 16px 30px -10px #000a;animation:tdsLogoIn .7s cubic-bezier(.2,.8,.2,1) both}
+.hero-logo img{display:block;width:100%;height:100%;object-fit:contain;-webkit-user-drag:none;user-select:none;pointer-events:none}
+.hero-text{min-width:0;flex:1}
+.hero-text .eyebrow{display:flex;align-items:center;gap:9px;letter-spacing:2.2px;font-size:10.5px}
+.hero-text .eyebrow:before{content:"";flex:0 0 26px;height:2px;border-radius:2px;background:linear-gradient(90deg,#c9a24d,#f2d27f)}
+.hero .hero-text h1{margin:8px 0 6px;font-weight:800;letter-spacing:-.2px;line-height:1.25;text-shadow:0 2px 14px #0003}
+.hero-accent{color:#f2d27f;background:linear-gradient(180deg,#fbe7a8 0%,#e9c46a 55%,#c9a24d 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero .hero-desc{color:#d9ece6;font-size:15px;line-height:1.8}
+.hero-desc span{white-space:nowrap}
+.hero-chips{flex:0 0 auto;display:flex;flex-direction:column;gap:8px;align-self:center}
+.hero-chips span{display:flex;align-items:center;gap:8px;padding:7px 13px;border-radius:999px;background:#ffffff12;border:1px solid #ffffff24;color:#eef7f4;font-size:12px;font-weight:bold;white-space:nowrap;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.hero-chips span:before{content:"";width:6px;height:6px;border-radius:50%;background:#f2d27f;box-shadow:0 0 0 3px #f2d27f2e}
+@keyframes tdsLogoIn{from{opacity:0;transform:translateY(6px) scale(.94)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.hero-logo{animation:none}}
+@media(max-width:900px){.hero-chips{display:none}}
+@media(max-width:650px){.hero{padding:16px 15px 17px}.hero-brand{gap:13px}.hero-logo{width:62px;height:62px;border-radius:17px;padding:5px;box-shadow:0 0 0 1.5px #e7d7a9,0 0 0 5px #ffffff14,0 10px 20px -8px #000a}.hero-text .eyebrow{font-size:8.5px;letter-spacing:1.4px;gap:6px}.hero-text .eyebrow:before{flex-basis:16px}.hero .hero-text h1{font-size:21px;margin:4px 0 3px}.hero .hero-desc{font-size:12.5px;line-height:1.65}}
+@media(max-width:360px){.hero-logo{width:54px;height:54px;border-radius:15px}.hero .hero-text h1{font-size:19px}}
   </style>
 </head>
 <body>
   <div id="home" class="home">
     <header class="hero">
-      <div class="eyebrow">SMART DOCUMENTATION PLATFORM</div>
-      <h1>منصة التوثيق الذكي لإنشاء التقارير</h1>
-      <p>مساحتك الرقمية لإنشاء التقارير المدرسية وتوثيق الإنجازات ومتابعة الملفات في بيئة ذكية متكاملة.</p>
+      <div class="hero-brand">
+        <span class="hero-logo"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALgAAAC4CAMAAABn7db1AAABIFBMVEX///////7+/////v7+/v7//v3+/v39/v7+/fz9/f39/P3+/fr8/v78/f38/fz8/Pz7/Pz7/Pv6/Pv7+PL09fLz5sja5eL40nr2y2rzyGXlzp3A0cvuw2PuwVvpu1bdv4HguVvetFbcr0vZqkTRpkzLnDzFki6kvbedsJ2BpJy8jC1tkYC7hR+5hCC4gBaWfTBDeGkxZFAWWEcLW0UKVEIJWUQJUkEIWUQIWEMHV0MHVkIHVUEHU0EHUD8GV0IGVUEGVEEGU0EGUkEEU0AGUUAGUD4GTz8BUDsFTj4BTjoNSToISjsGSjoFSzwFSjsFSToFRzkCSzkDSTkESDoBRzUIQzUFQjQEQzYEQTQBQzQAQzAEPzEAPi8APiwAOywANSdeJ2LpAAAjfElEQVR42u2dj18p3fPAFxu5HhJLhUKRpLSLpJBK5GcR8iP0//8Xn5k5Z1mqW91fz+v5fu/cm0rZfZudM2dmzuxJEP7KX/krf+Wv/JW/8lf+b4pottps9q+K8V+mNtlMP/hK3b9IrbeK8Ci5vZHol8Ul/Hs6t8KH+0BW8u1utzsccRkOR93u/An41B3xr7ujmUxDLv3Kv2Xagi0ip7rd6m06hYKPaZDUTDTfqV+mueQDWy5h5V9St1fudm9T6XypnM/f3pbLt/kyCn5VvgUplSvwj6RSKefhYS7N4Ob2v0JuFaRYu51K3yJOWQVWseCb27L2W/WBU4MENjf/DZ2vCV5llE6jSmd0GnCNZhGzwh7go0nQIB0A/xd0bhMi6XaqzLjo/1yXKpqq2vv7+6YqDXqE79sIvrX1p8mBu9vMkz5VTqbU5iu5f7hngtgNBt6A51qo8T9NbhW8jWaeXfzvgN7fPzzwj06n8/AA3I17ugQPnUcV/E+Sm0R34jHP9MutAEE5LYIy+k6HeOGJFgh8SeTwbeOh9cDBfX+S3CzIo7SKysg7Ha5nwOSwDx0OjtSNVuuh3qiTdDr4TF8F39n5U+RWITIsPzBS4COb6HQa9Xy9zMjqqFnQaqvf73eHIGOYKcdcRqMW/WBAgxM1/sfIRUnpVu47zH5RtaD1emc4Hk9QCG447IOSazWYLBMkykxkpdVH8CcNeMD5J8jXhMg4f88sokOWUa8Pxx1FjkWjBxEQLxM3FwnF4XCYRQzIRMHbQ40PtRrf/SPkol0e1dExtDoIDjYyGipRr/TZ8eHugcafFsD/CDmcuQW+4f6hRUOv0+yOZa+d3pB9bc0GYiUxm80mEFEVPRMEf0ITH9Dg9BF4MLj3+8ntQnRCCiev8VAfJiI4I5nFz75v79PT0+Bp8Bzg3nAHNb77+8lFQR7XydGhyusjxS2YrPovXDDv8xOiM/BtAg/u/n5yUZASQ+ahwa0Rt+NrloYaB/BegClcBd8NByyC4XeauJdmQdA3zCn9hFuwC18HH3BwrvEd1Phe2G/R/T5ym+BVLQUUPj34mr5VUxm81vgekgs63e/z4gdTBv6AhuL4gnm/oXHmVFTwvX2/3qj7beDRSZ6Fe636OAJX4IfAB0/PgblTUcHD+37hd5GDN6R5E+efYUISxB8CB4VPTzZ9S6ayFw7ve35X0YJpvIMqr49l4cvFIKPgrj2DxntjZVNrKRwcyGGO+m3zDxlKpz6N6u1fd6cOZfLUH/SfxvLWsl8ha/lNOgfwaZ1me/ApEcH+AweIvfQGg/7gaZo4CZGAok8OD09U8Qqm36XxnwGHYAWnTohWnsbT8Xg6hYcxPeDn8aD/EgN7/H3gMDrfAzfbTd8nj75AeIiepff0Wnov0d8HTmHhe+AmsuTvFErNYuyl3wJwEOYaIXJ5HrDvn38XOHgVPnO+Aw7+Lur+LrloMsfG00FPK0/PHP13gk/KnQfVxtdeX5GD8RQiGNN3PYvglWsvWhk/Me2Dg/+N4DxW0WrcbLdy7si4lZ5GPxi18MvuSDQ2l8QzixkHr8CNRp3OuKr7deAtramI/AO4R61GfRIRrB/4lqVZBl3k0xPNTAvgBpV45ZcMzoclG4cMOBoRTDAdYczbAIV/PPuZ1ubiWANwwEY7XwCHKNflD4UCHstPz0pa8Am3cZPgrb1MohDhemuten0aQwvXrVrmsrqq/Y49pdPGygD+/Py8DG4QnMF4/OgoHg//9MKLfWUOPuYah8lwWoMAAMKQIXFbvxh6zcGftV5FZ3SG4odHAH4Y35d0P2UtxnWm8Qc+Aa3xSstLvdWaxJSxyq0TLB7/d8VjmScNM/AnLbh5XfQAd9Dl8h8dxoM/Y+YYKztjIwC/5xPQGvfMMQhg6pMucWPCbzT64x+IX2dcAB/gLDQHx/KRZf8o7sdf8IC9/Lix4Otc/n2lU2e1iTm4XhSIvKFyGwTp8E05YnIMcuic5cYqOEycz08MHH19NHZ0tO80WCxGXfgo7hFWfwjbAFfKFQQNxLCOdb84AYlWJEduk4ns22AJxY9UeVvjYYthQeMw7w9mNi4KUuz5pbZ/FFoBi1oRYIz+IDio2xU6PIJoGROJh/ulKV80w7mHL7JdFLk/kELflXDIJRjeGJzMq4hmh/zSayn7oHHBsrpi+FGNg7Yl//7+IZ4tOq7M/fjaPAARokrM8blUTveRV7FBBFnvTZ+P92c2fij9wOg0Ciue8H54P+AEXx2dVFj5Dd3hfI4DO3dow0IDDonvVBuMxvfBHaKUeGpNZK8fvErI4wmAV/H/wNg0ClJgP4wpuGBkYe39/ePrRMIqMPu22b+awbwCB4XXJopJsKAfhynoMB52Gr9aLNIZBFc4TKUDGKCUugE4KH1R46j0hbjlJ8DNkFD3Jl54A070qoAekr7cbAHv0wPce7zkQeAPzfvO42twbuuRD+Lxd8AhOGTgEYy5alMZLqGOxSp+l/DlsqJBsPjDVB5bWdGpyTKY+GPnbXA0pUnCrTd9GRyd+PNT7zkh6d21p97UixGmOs9/uagIU7efygYBPkPbZ/H4glexzuLx6DifmnwxF1A1DhknWgqGPqBwFmEawRmu0rj8Sl1RZwBuLHnsqs7obXCR55qQ/4zq9UYXKww6A4iOHuETfGZfqoLPaMGfWZr/IjtEVPizdzGkN6zSm/i0/zYQ9+7ebEFvDv6giVUEbwxyBxHziEa9MYLY/HPOy6j6o1iNr84dwEtB4S/yIjf+omX10yazInj2gru7wT3/zPljBtTENU5NecIqeIeTMXqxyBC5D2hYGZ0fiTSfiiQuAvhwN5Yt3HrrokP2h8LhkOdzg3RFcO0FSZwL4PU5+BpX2DhdB/JIg3Hb8aXh/VdyuM9CLfoa5O30QAaFx4RFbtchhD7H8XjQ+QnyFcg/glTX88xnW55zYpQ1A7fjBN1oDWMJiGsnyK3TOffnQRYPCN8ItPadXOWSuirq9samvaeaW8ShKdoos1sXXRiqUUIRshg/Ae7f3SFx6hbB7x8WKll6UZInEBuOH4EbEnw9hbXHh0cQxc4C2mOKZZdFIgXa0Kxr9Vqt1uo9T3uocBurBXAfEYYDeVyuIJB/HGvB1Q5u7+xsb+9saC4PgTfYgrImWbbHJtRjMOGFCaPwYSJByQQzFfQqrX6fKkO9Wu9FkSCoh3nY7Y1EDlCOMI8A8cePQh9V/nU6iw+ot7d9Oy5NusfAqU1ilixjI4g1Ns0Tt01dW3F5PhSXxh1OplxepjKuF4h6MVqbTKlcdLIfDwgWo8UgHX0cJYLCd3DBwOfzOZc1ztpSNOBADtlbF7l/bCkvqsiqxLx4CUXrWuxlUCPpAbh/1QKhknP/wxQOpsxNhPZt+TZWXhWE7pv3mvIEsxZrTIlq83vj6ofyDgEmIzTgW+MXVeMhOJ5FcJHGDR8pfIuJRxuYsbrKffNhCRwnT/OXV4Q0pemZOBxWqxmmhEmrNVWiB6qNgwsXnCGIEz/whzrdxvbW1iY2Cni0RoXgZepbelgKssCBUXRhNZl/wYqCOzGoobEzgbA8HvT4wVDiru97FZ3g3GLcS12NWGZ+G5zH4z8CrQf/sSgHiXHtOeEWHOTHTdI+kENgfhz3fzw0tzc5uGcJfMISiYdFU5k5iIgc+2o8DlPvy3hBps+1PgS2NmGWepP7PP5wZQuiFIZN4LolcCpPELj9VTge6XankOx/FXxaW5KxtviJpRF/MOCRPp7wDRubKviGZbnoSU5Fq3GzifWrAHejlG7Swu1HLkUzd6PGmcemxyk+JtRStcG4apxNJB/N92DiHBzX250alfM+G5yB5hoXuXHbBW+9kc9PPlNm1lYpIN2LLUlEYscwrvDiH+BDTvHxIZ0cG7gXuuv4Wv4COITjckwSrDbkrucnMcGsFyyfmDd1H6xakIYll8fl/OyNCcypEDaAe5ZmzjL1oXZUcLPgbYymCrgub/6xXkFu0WD4RKyiiZdMvJNLFduayOPZIIaW+x7d58gNHNxHq+3bGltBU8njhD8fnPhUOj9SJDeEtXnGLUjHx1jhpDonPrwRGcbDBk1x4C0xszg8fnwUD1pWDJ/UuI+E2gJdS/E4Ds6H2cwJCVAXLGSkKJBvTli5VmcJo999r+DJJPBhhCphaBwKoRf/XCULwDHAUhsEfPMiPI8OG+BWmvOllEi30ax3Qd+8zIzXGJfomcy/WpCgpmlknkgsiD9+eAghpBQApX+qPo4h1g7Hxq7AucrtalirAQcrJ3K0Ez0rw6Ftqcs+qwadURWD0bJiNK7Aj7S1Q5Mg92pvCURXMBCMgiV8/MlqrUHw7DBs4IZ02amu2zFwtiQ+n4Bw3mnlNdyg8w9Ncv4bAP7yxBev4IMt6g+ehrVjCAbBIVowLfF/Chym/F2OTe07sxBhbbGuYp/PmMPxrKw/C9SYLNRydMLr4g6AT3lDQu+pP+YZxXjaw+Tua+Bg5EGiJm4qrBjn/SqdxeVCFqN45ahpOUbRrczlO+4MwfusJeHp6VnT+nyM9XwRTeXThX0DZMoa7r1dngbNCkL3982F6NAsLFdpdUusuncdGtc4reb3Xg4EB3biiuK6HuvjHgsOTsx8PlXYp5rKropN3YxG3SL4bJ2Tk1sXWvkovHC61MzThbMfLSS9C96freXbZ0EhzALxcOgw/vnCPubKu1yo6sl7pVgli+4seCs6nL8cqT1b8/G9G/B7gP1NiyHw/itwdKpHWB0H+sDqZxdSUOVY7WTYrLNuddavcv99cDiJ07NJmTbm29uBALLv7WKhe+VNcFwupPYJNBW7poQVQvCw5wt3Ua4I/j1OTY114X3MmgD8JU/gjXfBUdueLaTeohbxQCCAcwKw7+353+pZ5uCAvgTOgiyXy/KVGvOKTtrVYKMAuShK8jSPxdp3wVcEo2sTW/M2NwOhmKwo6CbkkxA1GO4FXYLB8B44b7TRHJWHtV9aKcTCpRY7vE/kwnoMV/PvG/m3wVcglt/CtM8XU5JFksvLYrFyrpzsUnuhx7B82efgg6dFjVMiYfxq26pR8IQ13IzcKOqFGM36b2sc3i4lq75Yoli8OEXJZDLnmdPLYiVxQs35/uVGcRVcdYf2nywR6IyCf39OjYI6N5mE6KjR6LwJzrk3Qom7y+Tp6TnJJUgmk00VK0poZw/JDbo3B+eAte/9LDiQG+fkvMaN1mIVDoZYUX6d5SM3ilwsJlHR5xcX5+f4CdAL2YtMMXVCOl90yjONE/jPa5y8OSef1eaPwJ8bITSpjdKvwSEBIetWqsnMxfkFVzbTeiF7dVVIFZtEvlDyYOCamfPnwWm1cF/LDckMW2D2KuPhsqnoDJYN4gZ1k65B1aBn1Ptl4Qrk+ubmukLkCxO4Cj4YDH4VOI5//74GGyQecAqrdkGSX5bBVwTPNtiJcpe8yF5cZLNgIdnsVfaiANTXKDe3tze3zTDeg2IxvAX+q0yFjVDP/uEcG8nRuYCRxJYa9rH8Bd5brpwCNEmhQB850DTo+jqXus7l8pVEaMlYFjUe/TXgfN6dc0Pyi6UwCJKXb+zQWTZ8vs1Yk3FfXXF6puqbm9tccdRsd2/SbWUHcxOdYdmr/EpTYeQW/+HRvtqbdIzrXzB1W8yv642+rUDqmqivkfwKNM60DUaSaqeiXq88ylf6J4sqV8Gfn36hqczag+JHaksVrkOhuRhWlxW+7duUO6nra27SqPTrHILf3JbT1YQXfy02Sj+iygOW2QTKTAUbm34xOBq6xXMI6MdqK9gxmItR0HY90trLVqhyw+Qa/12jdePWAreVmzZwO9YdVoM8qvfDQD53LNzGn54GvxqchWn+w/i8iQ3QQy5t9IP5NSo8fXNLtDfXRE/YoG/iNptXHYL3uT5UdoIaW+EapyaEp183OLnSAdEVOI7PuFHpYOlqmYFKMb5AqnhLlsH2cGDaLpcrnPub1bxmdtce24lQUGMrKnjvafpSk7/YM/KJyQjRQevH87XWOGQXvMyAlhLYOumkb7mUy7clvgFF5bZL3Gvf1r45hMhLozE8gRh3ZisMvPf8MlWibrUmZ7Xa7Far+FPIJqvZJIqsAUzy78fj8/ofsxcdTT47O1sKB09X2tU07pkB9JVKnri/rZm/mR2COzFs1Qcn2xpwEVM3UDauFGLuatNkrz9DLs7SYdv6OmY3oeM5O9iLhKZuEDZ2tgOJCuMe1pTEkG+nwe1k1bxmA327leF9pzFUANyj1ThTtsnhUGty3shBNBaTfuLeGlFwR7xut7oCZjEJepcfa5oq+iFmwcaVzZ3tUPMGjftmGHM7pOi0Cd6kUkmTvtfMZvMa6htT1haOzgVwOQLEDhqVbm8U8qZk8a5arY5kxw9bi8kkKdWzZEKR5Vg0ovI70do5ezwe9lhgbAa30cTLZeA2YJ3lYJi7bd6X29y+uZ3UcTuBYSKobcoQ3bjUidCRmJwA4rvi5WkSpR37scVqtkBTTSZPzwp3d3fVu1NFjkXYLeGSZ6Z3RHfuIHi+XM53FafJ/g0u+sH4vlIe1tC+v9G4RH3jfgKtbm0BXKD42B1F6DtEZonT2dlZsv2Dy+y43lCk45ACkpCB3d0VlNiBW8f0jvYepzJ9gMBhKI4PQMPWNTOS3z6ivm3fvtnMjJt2E2gNteB6vhfRaRuypiQmIBcXAA3gkPJlqt6Pbrh428DNkkzgmVMmRF+sVpNylNj1qHiCDwa2T/pg0/npgQlUbP62hq4P9Q1m8k3lJgFTCczAAUvvjSXbdxmAPj+jxOk8wz+fZwof3JzzjtiEaJVdOPg44/gZwM/cAXuEWbzFBfCHCN4pN5vlsSzYyTa+rQsHaCfgBr9pufutsbIdCBI4jD1bRL5rF5LJs3NkhY9LSEIy51ySd4okfpncJLhPkzNtn55leNYOlxFOdFdNoOtla/eSb3cnRNunNEdRpmVUs7COyjfjjR/jFufu98bKVgBX80wwhiNyt3pxCgnpJamaMlRImS7Y10Delr9814VgXmeGsiCZDOgeBg5c2stqQQb09fVVaoQKJh5xeaj5EoN46ht6Egdxo7413AB+QuDreA9Wu5pKZXNXBTCPcyoHYMaHOs9QXSNTOP36AIV0vppcggY5RewzugCodkS3WVY8e8Ftpd9kN2XF0HN/I1kzizN94+4N+DAIbe/4nDBDxKrVi1QuhwkHoF5SIQPTaw4Olg7PnFa/eHO0WXAnT5PqoNSQn6HGyebBLk+rdzG3oLO6dsGtDOt053sddb5G1Gtri3YC2L2Bsr29A2FOJNEFbV9fU4JH4IVC4fzynNgzTOUIfpF0f8W16K2ifKflTs40zrhRQDenmW4qKgnOABh57ZFtWFNn1gIjdIkbwVvjk03fjsstj6qpHOQcV9kCJNRZBo71DDjHJTd3sPbLDA7QL8SMNiFSxZF5hsgc/JQpnIRcFpyxcHV6PVK82Ba6Iw8brdaMHKxlmRtl0Av6trciiVE6f3t9lctBonTBbOTynH3Af6QuXBD4+WWyKpts4hfm+svk2enpzMpR7WdzclQ5ngJy41yqXYq6dkHlvVZrTr6+tuxP8K7f1vRkM7AZGrbTZQjec9eQmV4wN8LBmX8Br1hA8nM092T38wPUhnM9TLqgZRiFCErgZ6ccnJ7Da3pZADO9yHblIJArAImTOiNfWyPu3sxKID3rD2q+Ld+mArNsCRMlSE0hp85eXlxyOSdjuSS7uUAjR2s5vfvsDPqP4IVJAcdhBv+DYSB4Eg2H5uNTZuRoiJeQFV/nUkMZMslQjU0xoGOyFtL3YMFOcC+BzVAfovUSkQP4Fdo2fJyr7BlevLs8O2Pu4LQIM+hnuknEfxzgwjFgoIFItGQsZzSF0myEms/gVS4UqEqVCoHKTwYtxg2PQL5o34NBvzeVN32k8HKpjDkSksPwBHAkLVyy4UknxfAiyYMkNPPPpBVWnOtVH4KazpyxN8Bsm+mBF2TBFjHRzDWx7LAjD1gkReRyArkHZCOs4DNVtsBQTvpkKLeMHDWOvJfgXbLneFkLEMtV291uFeUOA9N2dRJzWD/lwpNJ1WknNULkbDI+Z+TnF9kClatuqBRLZq4GJS/EPcDb8FmFbZwIgKEEa/elUp4lp2jlBZRztMkCIt5dUvgfi0bnu0Bhn60kfLi5iMkhj+B9FguXqN1LDGbv2HsvZAj/nJWRSeEwf2SpFEtlwd2gMqjzwTjozYyE6XtcA+6tLeWxUipxjZORX2QzGHR27zIQ8B9AxiWJP5iuSVF8r7OubnrDkAPKSiJDGQpcUAol0NOi08peXd/e5jsKtiyAztFYaMODPjMUvsAzVnB3kk15mKe9HFHfNzdg4aenV9X2nSLPUyxBZ15/JasfL9K+u17kgHdxAPwFoL9Ew+HgF6Dx2zKQY0ETRuiwxcH5alofsV/kDZUbwcGvADnM9cV2F+J7vteWCQjf3QTqo2Us/nO9Xm/6B/e++sfE97madcZ4ITtM3iE7OAK0FgKv5PvoE3e3Q8p03Ov1NeC94bR2wtZZBvUmAy+DW0ldV7uJWMTNgtF1MzuFwYnrm7Sgrt5yyxrQPuomodf4/QFcEw7CI3slHMpp+QeEzVCQ2iaq1cJphpWV0SNWyn0luBMMbu+c1MbjIW1zgB3t/fFLLebbwIUW4O6wnR3Lldt0dVSSiVpcXyc1W7ABYGPDp25doq6HsD6p77d64ho6Ca6zhcO02km31exsb29tbGBHgYVrXwL29t3p6fV1LpvDyhvoXAltw7vdDpwoNbaNBzz2lJMAtTIGlCG2uCJ4KZ9ug7KR2raOIZSOmNn2WRA+8oV0vq5NSwtHh5JB/E5t1hI+okUIlXoXW0B2dnZ8Pt6avUn0DB7S3GL7CqNTVifMd1InOzvBALzLYPiEbbl3EtjcYMuItWH9kW2SWM53Rwomf2ZStROYfdvbPt7R6wPwYHB3Cfzwu/02q4InfrgEvkvgeFzWm41K2fJwdqNXLnazKVYyrDSbbVQ6oAe2adMatdl1cyOgDDp0Mw4oPN/tUhVoHeZxPUDj/Ricmu3nxLsuFjWOfdjvGYvBgF1zh5w7zK1kEZxtnAfPbHgkUrs3VurmwCuXAPy+CVOnEtrB5ihqRcDXwEUKyK0BtnMheP5xJEfg4q7jePL4wAr5r3Jyahzk4KEF8LDzPY+Hd5QczsBn9r0MznsSd4N+0LtA2wZXU6hxUPl9/X6agNR/h16zjW0UG36lP241WsRdaY4SByZhdY1KM7t7u3B11PcIJ1A3E9zVtBLwVdajo3eNhUbm4WyJkNh30bOwDkrfrHWVriY1c2B/NLBHlO5tmraBvYe0cxIV1tUOIRwPMm46QHvhNMqjRkwSjDZqrqajB6kzhATeIwrvLEJHGAiGQmFyK6w4/46xGIXgES327IdDAT+5QEnS3KHG3OvGpo+196G7BJWBxYCLiVa6nPyx0a25525fj6UhjNKx7e9xjOn1GmLvhdn4wQu67dsgf+t0vtKoBb26xx8KU+doaNWge1Ph8fjRfsjvcUmWpRxUv3AsdF2+IO9+Cu950GBw32Mcns2HB8qAqP1tZcVilhIDll481Ef1qAMLE64AXUy0xKAPFOR0zk4kGk1mJqtGo4YSzukPvdOfZXCGQsDM7z+2UIhgM2n6Bs30HK/QgCY8eLX3CH1dL0ixbrPcJGMBlasVKNpvgBK6Rn0C2SltTrBPPSV7QVCR08LWD/Bc5ldtOGabHZ6fbRAiufxvdO7rBCcvq2HEoAkW+X2LjvlzK3A0PT9SkMZQ0IWWXu/mm+wmPvUeQdwPk+m70ZpQrd4VYKMnQL3hgt66rjEPPNdsJ1PHPLm32tfgEujeb9xfWbWs27TrArIsz7dvxTK5Ju4E5bPZI4hD3w/2AuaSx1sR0MrZxghmUngfN3bsHYBuJGoPCMOYhh//s65Tz+XF7XnoXHhTapLtG0txOZ6PrcVZbeb3YkRWB3C4I1FZSd7hpvMsB2GCaQk+dZqY1/nNYCPo12Doh0DpbnmSf+g0WrjlinWmcEyfJwkvjFNPGGKJIHgi3IWATkXxZvKOHbqNcX+pRE1RsxNWrxIKng9XWvRv3zsisoUBJYOZyNU5ZG7nkHCe0/p8Lpu9SKXgfypbotOkFB6N6jDYkPyho30PGLo8qWNZaKRIepEpHPPQ+lRxC3opcHQU9sP7Y2bmjcaUFB6qWrqCI9NpaIU3x7sBLi4ycMrs1V2VzsfjyDdTiIgMMd9dAfPMiyuMVwuFK8pzire00k2fbnI54C8CfjUB8KgJ0LvTEzry24V1NhYbdKsqKByrV8CNd1K5DuMhj8RD46icaI+67QoeKpvD5O/q+opaFuATNbjQyjrlhbks8F+BBaTkqCSKb9SVgbqIei4UsgV6DWRmV9h/coWtG3CI0i2e4gYec3i0LBysqsRQ8Sv/APphyCmYYxMkn+LGguxuTSyEmgW9Px5yOXhYqQB09TadTt8gKR2aIG94xQLRr69uWGcARs3Y3oDwk9irEovObJK7yVPsjsH2mOsbfM3FOYbblOPA629uizc5TDDxLLkcqCeXTuXgOgK7A985GIyE99Zj3tlyA7eUGFKRBTxWKOyx82AYjDmfSmPWSdDZazhoESPM6yKk/dibQ0ovXNG7oPYiugiAlqp4l0ssViHSTp6DdV1cXGapHQlT8PPzAv6++sYRGQwRT5fDy4BJby6Va4/afGHYA+TrMpDj8HQIEfzqJaYXXCEPLfdEFbhG6dQtpsswCpkOyAhvSN+YhhbwXaCF4voEdpCwbgzsNbpKVWWHaSHfF02SUsyAUeCYwDIHA4eEHr5no/ICv8iCplEDaEbUJEGrsql0e0RLFIIEViwp43pjLJusgjxB+7bCs3i/Q0Qujdq5dBqxSxCTwSfkpcOA5WXR3FNYMM8heLaAVUVm7qwDBizoOtM9WDQWqxDtnlIhD8uN2QJW26kjDFdLVWfVboO7qRTRv8Abosucu+YtB6nqqImBiFUCk0mM6uDKBXetX5/IkmgGA5IOQNklXDZnRZUSpvo3qfNUKpejFdn2TLCUAJf5/HTm087RFKi/K1tKuLXrQrgHfQF/B4YlvCJzXiAfVC0mEuzWXLyZS6bpKJEid9iuFvHPceTYaC2VSvkUJgi4RGHHDbvr04h4MGV3OIqCI6KM2vl0vlRiRRVyTDfMfVdLSZptZgLnSF7zn90V0C1nKLelMZvpLoxPcLjV0wK9y/MiIFeTuKs4rYc7FvyPHaZkNqcmsnDodgkBbm6JvJTOd9uyGzu2DiY1mPbB2Hu4V4qA2JwauGFElxArn5DVkyycxSHRSWgyZZNTtZjNQGKOBpPNapc/rYL3LoPQ6JyTcDSvW9MuJoomk9lqNS3ewCHhyruSgMPe5VLpPLGX0qVuPioBqzwZKuBTpljbdsujLmKXS7d5uC6gl3aSJsOFmpVe3fV7qZiD0YCcKLS77btrtFAYnzbVsehNNrmULFbbRZwO3SJfTrHbeNPH4uFZPwm/AG42lbRvU+kS1mAr6QrkwXgD7zARrY9lB4TqqVGetJ1PpyrdURtnLTdvBTLb+Un0S+fAFhC7XQUUJVzqV4qg+2wm2Z5t8QeuEKKSxKyiZLVZTR8W8OAN2KzqPKiURl1QJjiKSjPdHcXcQmSSVxp9r+BWRqV0pZQvIzXOffNzmMWPd0nGs/DTCEivZGF0JXhLiKiXEokYWys226ziFzZd1sNx8RhWd1SuwPCjv+mRz48SETAWjG4P0pQZwbjsjhIyr1qBXr62sbNexNcw0zmQla5sMrHJ3kvUpk/v3r6kFSuFwqD3YbeSxz9FApRRb62XcMcmlXyzmQf76coHVLWy/3jPEtLzK6y5N/rnmqD0JjRaR0Ruj/AvkjRL+YmsTGSIcrHfpj1K0ez0438lS3sikzDfVUO0icJPC/XLeGPpESoZlP7YfISMCC7BiBfbflWLm2i1Cr9W6C94uWONUQWSz0rjvlFvVPKjOmL/8nP9ajHT35UaYfLZvG80sGzl/oXK/p0CsZUQSYyQvEHuRVj7L2CT1s04WT7i7amgbpNZ+O/ImoAOvD6CzMcu/KcE1OxVJgeCaBb+a2IX3BHBLAr/PTELgln4T4rJKvyVv/JX/spf+St/5a/8v5X/Ad5xu9vKNQ/bAAAAAElFTkSuQmCC" alt="شعار منصة التوثيق الذكي" width="92" height="92" decoding="async"></span>
+        <div class="hero-text">
+          <div class="eyebrow">SMART DOCUMENTATION PLATFORM</div>
+          <h1>منصة التوثيق <span class="hero-accent">الذكي</span></h1>
+          <p class="hero-desc"><span>تقاريرك وإنجازاتك المدرسية…</span> <span>في مكان واحد، بلمسة ذكية.</span></p>
+        </div>
+        <div class="hero-chips" aria-hidden="true"><span>تقارير احترافية</span><span>ملف الإنجاز</span><span>الشهادات</span></div>
+      </div>
     </header>
     <section class="home-panel">
       <h2>مرحبًا بك في منصة التوثيق الذكي</h2>
       <p class="home-intro">اختر بوابتك للوصول إلى خدمات المنصة</p>
       <div class="entry-grid">
         <button class="entry-card" type="button" data-target="login">
-          <span class="entry-icon" aria-hidden="true">👤</span>
+          <span class="entry-icon" aria-hidden="true"><svg class="tds-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle class="f" cx="10" cy="7.8" r="3.6"/><path d="M3.4 20.2c.7-3.7 3.4-6 6.6-6 1.5 0 2.9.5 4 1.3"/><circle class="g" cx="17.6" cy="17.6" r="3.9"/><path class="g" d="M15.9 17.7l1.2 1.2 2.4-2.5"/></svg></span>
           <strong>تسجيل دخول الأفراد</strong>
           <span class="desc">مساحتك الخاصة لإنشاء التقارير ومتابعة إنجازاتك والاحتفاظ بملفاتك وشهاداتك.</span>
         </button>
         <button class="entry-card" type="button" data-target="register">
-          <span class="entry-icon" aria-hidden="true">✨</span>
+          <span class="entry-icon" aria-hidden="true"><svg class="tds-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle class="f" cx="10" cy="7.8" r="3.6"/><path d="M3.4 20.2c.7-3.7 3.4-6 6.6-6 1.5 0 2.9.5 4 1.3"/><circle class="g" cx="17.6" cy="17.6" r="3.9"/><path class="g" d="M17.6 15.7v3.8M15.7 17.6h3.8"/><path class="gf" d="M19.2 2.4l.65 1.75 1.75.65-1.75.65-.65 1.75-.65-1.75-1.75-.65 1.75-.65z"/></svg></span>
           <strong>إنشاء حساب جديد</strong>
           <span class="desc">انضم إلى منصة التوثيق الذكي، واختر نوع حسابك وابدأ رحلتك في التوثيق المدرسي.</span>
         </button>
         <button class="entry-card" type="button" data-target="school">
-          <span class="entry-icon" aria-hidden="true">🏫</span>
+          <span class="entry-icon" aria-hidden="true"><svg class="tds-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path class="f" d="M5 10.4h14V20H5z" stroke="none"/><path d="M2.8 10.8L12 5.2l9.2 5.6M5 10.2V20M19 10.2V20M2.5 20h19"/><path d="M10 20v-3.6a2 2 0 0 1 4 0V20M7.3 13.6h1.6M15.1 13.6h1.6"/><circle class="g" cx="12" cy="9.6" r="1.3"/><path d="M12 5.2V1.9"/><path class="g gs" d="M12 2h3.8l-1.1 1.15 1.1 1.15H12"/></svg></span>
           <strong>بوابة المدرسة <small class="after">(بعد التسجيل)</small></strong>
           <span class="desc">بوابتك الإدارية لإدارة حساب المدرسة بعد التسجيل وتفعيل المعلمين ومتابعة التقارير والإنجازات المدرسية.</span>
         </button>
@@ -114,7 +161,7 @@
   </main>
   <div id="retryShade" class="retry-shade" role="alertdialog" aria-modal="true" aria-labelledby="retryTitle">
     <section class="retry-box">
-      <div class="mark" aria-hidden="true">🔄</div>
+      <div class="mark" aria-hidden="true"><svg class="tds-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M19.6 10.2A7.9 7.9 0 0 0 5.2 7.4L4 9"/><path d="M4 4.6V9h4.4"/><path class="g" d="M4.4 13.8a7.9 7.9 0 0 0 14.4 2.8L20 15M20 19.4V15h-4.4"/></svg></div>
       <h2 id="retryTitle">تعذّر فتح المنصة هذه المرة</h2>
       <p>خوادم Google لم تستجب كما يجب. هذا عارض مؤقت، وبياناتك سليمة.</p>
       <button id="retryAgain" class="retry-btn" type="button">إعادة المحاولة</button>
@@ -159,12 +206,18 @@
         messagingSenderId: "237106136162",
         appId: "1:237106136162:web:a6c791a7066f825da53d3b"
       };
+      // [NoBlock] مكتبة Google (Firebase) تُحمَّل في الخلفية ولا تمنع ظهور الصفحة؛ تُجهَّز عند أول حاجة فقط.
       let firebaseReady = false;
-      try {
-        if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
-        firebaseReady = true;
-      } catch (error) {
-        console.error('Firebase initialization failed', error);
+      function ensureFirebase() {
+        if (firebaseReady) return true;
+        try {
+          if (typeof firebase === 'undefined') return false;
+          if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+          firebaseReady = true;
+        } catch (error) {
+          console.error('Firebase initialization failed', error);
+        }
+        return firebaseReady;
       }
 
       // [MobileDirect] الواجهة قد تعمل داخل إطار srcdoc من GitHub نفسها: نقبل رسائله فقط إن جاءت من إطارنا بالتحديد.
@@ -419,7 +472,7 @@
       });
 
       authContinue.addEventListener('click', async function () {
-        if (!firebaseReady) {
+        if (!ensureFirebase()) {
           authStatus.textContent = 'تعذر تهيئة خدمة Google. حدّث الصفحة وحاول مجددًا.';
           return;
         }
