@@ -773,7 +773,7 @@ html.rd-lock,html.rd-lock body{overflow:hidden}
       if((!r||r.net)&&left>0){setTimeout(function(){load(left-1);},1500);return;} // شبكة الجوال تتعثر أحيانًا: محاولة ثانية صامتة
       if(!r||!r.ok){
         if(r&&r.off){if(!cached)state(r.message||'الخدمة متوقفة مؤقتًا.');return;}
-        if(r&&r.gone){state('هذه الصفحة غير متاحة حاليًا.');try{localStorage.removeItem('nwPage_'+slug);}catch(e){}return;}
+        if(r&&r.gone){state(r.message||'هذه الصفحة غير متاحة حاليًا.');try{localStorage.removeItem('nwPage_'+slug);}catch(e){}return;}
         if(!cached)state('تعذر تحميل الصفحة الآن.',true);
         return;
       }
