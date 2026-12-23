@@ -489,7 +489,9 @@
         });
       })();
       if (pfSlug) {
-        document.title = 'ملف الإنجاز - منصة التوثيق الذكي';
+        document.title = 'ملف الإنجاز الإلكتروني';
+        // [ShareCard] عنوان الصفحة يصير رابط المشاركة p/ حتى تظهر بطاقة «ملف الإنجاز» لمن يعيد إرساله من المتصفح.
+        try { window.history.replaceState(null, '', new URL('p/?pf=' + pfSlug, window.location.href).href); } catch (e) {}
         home.style.display = 'none';
         opening.querySelector('p').textContent = 'جارٍ فتح ملف الإنجاز…';
         opening.style.display = 'flex';
