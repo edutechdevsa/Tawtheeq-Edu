@@ -131,6 +131,113 @@
   </style>
 </head>
 <body>
+  <!-- [Splash] حركة الشعار عند الدخول: 1.6 ثانية، مرة واحدة في اليوم لكل جهاز. قسم مستقل عن بقية الصفحة:
+       لحذفه يكفي حذف ما بين علامتي [Splash]، ولإيقافه غيّر ON إلى false. -->
+  <style>
+    #tdsSp{display:none;position:fixed;inset:0;z-index:10000;overflow:hidden;cursor:pointer;touch-action:none}
+    #tdsSp .sp-bg{position:absolute;inset:0;background:#06403c;background:radial-gradient(circle at 50% 42%,#0b6158,#06403c 55%,#042b29)}
+    #tdsSp canvas{position:absolute;left:50%;top:42%}
+    #tdsSp .sp-lg{position:absolute;left:50%;top:42%;width:128px;height:128px;margin:-64px 0 0 -64px;border-radius:30px;background:#fff;box-shadow:0 0 0 3px #e0b655,0 18px 40px -12px #001a18;padding:12px;opacity:0}
+    #tdsSp .sp-lg img{display:block;width:100%;height:100%;object-fit:contain}
+    #tdsSp .sp-nm{position:absolute;left:0;right:0;text-align:center;color:#fff;font-size:clamp(24px,6.5vw,34px);font-weight:800;opacity:0}
+    #tdsSp .sp-nm b{color:#f2d27f}
+    #tdsSp .sp-nm small{display:block;margin-top:8px;font-size:15px;font-weight:400;color:#cfe5df}
+  </style>
+  <div id="tdsSp" aria-hidden="true"><div class="sp-bg"></div><canvas></canvas><div class="sp-lg"><img alt=""></div><div class="sp-nm">منصة التوثيق <b>الذكي</b><small>منظومة رقمية متكاملة للمعلم</small></div></div>
+  <script>
+    (function () {
+      var ON = true, MS = 1600, MAX_MS = 2600, KEY = 'tdsSplashDay';
+      var sp = document.getElementById('tdsSp'), raf = 0, hero = null;
+      function close() {
+        if (!sp) return;
+        var el = sp; sp = null;
+        window.removeEventListener('keydown', close, true);
+        el.style.display = 'none';
+        if (hero) hero.style.visibility = '';
+        if (el.parentNode) el.parentNode.removeChild(el);
+        if (raf) window.cancelAnimationFrame(raf);
+      }
+      try {
+        // لا تظهر في روابط ملف الإنجاز والإدارة، ولا لمن أوقف الحركة في جهازه، ولا أكثر من مرة في اليوم.
+        if (!ON || /[?&](pf|admin)\b/.test(window.location.search) || window.location.hash === '#admin') { close(); return; }
+        if (window.matchMedia('(prefers-reduced-motion:reduce)').matches) { close(); return; }
+        var now = new Date(), day = now.getFullYear() + '-' + (now.getMonth() + 1) + '-' + now.getDate();
+        if (window.localStorage.getItem(KEY) === day) { close(); return; }
+        window.localStorage.setItem(KEY, day);
+
+        // صمام الأمان: تُزال الشاشة بعد هذه المدة مهما حدث للحركة.
+        window.setTimeout(close, MAX_MS);
+        sp.addEventListener('click', close);
+        window.addEventListener('keydown', close, true);
+
+        var bg = sp.querySelector('.sp-bg'), cv = sp.querySelector('canvas'), lg = sp.querySelector('.sp-lg'), nm = sp.querySelector('.sp-nm');
+        var ctx = cv.getContext('2d'), N = 44, ROWS = 4, tone = [], i;
+        var COLORS = ['#46c7ba', '#e6ba5c', '#7db8ea', '#f29a80', '#bd9ce4', '#ffffff'];
+        for (i = 0; i < N * ROWS; i++) { var q = Math.sin(i * 127.1 + 2182) * 43758.5453; tone.push(COLORS[Math.floor((q - Math.floor(q)) * 5.6)]); }
+        var part = function (t, a, b) { return Math.min(1, Math.max(0, (t - a) / (b - a))); };
+        var out = function (x) { return 1 - Math.pow(1 - x, 3); };
+        var io = function (x) { return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+        var spring = function (x) { return x <= 0 ? 0 : x >= 1 ? 1 : 1 - Math.exp(-6 * x) * Math.cos(8 * x); };
+
+        var ringSize = Math.min(window.innerWidth * .86, window.innerHeight * .62, 430), size = ringSize * 1.2; // هامش لارتداد المربعات
+        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+        cv.width = cv.height = Math.round(size * dpr);
+        cv.style.width = cv.style.height = size + 'px';
+        cv.style.margin = (-size / 2) + 'px 0 0 ' + (-size / 2) + 'px';
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        nm.style.top = (window.innerHeight * .42 + ringSize / 2 + 26) + 'px';
+        sp.style.display = 'block';
+
+        var ring = function (t) {
+          var c = size / 2, R = ringSize / 2, r, k, g, a0, a1, R1, R0;
+          ctx.clearRect(0, 0, size, size);
+          ctx.save(); ctx.translate(c, c); ctx.rotate(-(1 - out(part(t, 0, .62))) + t * .3);
+          for (r = 0; r < ROWS; r++) for (k = 0; k < N; k++) {
+            g = spring(part(t, .02 + k / N * .28 + r * .035, .4 + k / N * .28 + r * .035));
+            if (g <= 0) continue;
+            a0 = (k + .08) / N * 2 * Math.PI - Math.PI / 2; a1 = (k + .92) / N * 2 * Math.PI - Math.PI / 2;
+            R1 = R * (.985 - r * .115) * g; R0 = R1 - R * .092 * g;
+            ctx.fillStyle = tone[r * N + k];
+            ctx.beginPath(); ctx.arc(0, 0, R1, a0, a1); ctx.arc(0, 0, R0, a1, a0, true); ctx.fill();
+          }
+          ctx.restore();
+        };
+
+        var start = 0, to = null;
+        var step = function (time) {
+          if (!sp) return;
+          try {
+            if (!hero) {
+              // ننتظر وصول شعار الصفحة نفسه، فنستعمل صورته ونعرف مكانه.
+              var h = document.querySelector('.hero-logo'), im = h && h.querySelector('img');
+              if (!im) { raf = window.requestAnimationFrame(step); return; }
+              sp.querySelector('.sp-lg img').src = im.src;
+              hero = h; start = time;
+            }
+            var t = Math.max(0, (time - start) / MS);
+            // انتهت الحركة، أو انتقلت المنصة إلى شاشة أخرى خلفها.
+            if (t >= 1 || !hero.offsetWidth) { close(); return; }
+            var end = io(part(t, .74, 1));
+            if (end > 0 && !to) {
+              var a = hero.getBoundingClientRect(), w = sp.getBoundingClientRect();
+              to = { x: a.left + a.width / 2 - w.width / 2, y: a.top + a.height / 2 - w.height * .42, k: a.width / 128 };
+              hero.style.visibility = 'hidden';
+            }
+            if (t < .92) ring(t);
+            cv.style.transform = 'scale(' + (1 + end * 1.5) + ')';
+            cv.style.opacity = 1 - part(t, .76, .92);
+            lg.style.opacity = part(t, 0, .07);
+            lg.style.transform = 'translate(' + (to ? to.x * end : 0) + 'px,' + (to ? to.y * end : 0) + 'px) scale(' + (.2 + .8 * spring(part(t, 0, .34))) * (1 + ((to ? to.k : 1) - 1) * end) + ')';
+            nm.style.opacity = part(t, .28, .44) * (1 - part(t, .72, .82));
+            bg.style.opacity = 1 - io(part(t, .78, 1));
+            raf = window.requestAnimationFrame(step);
+          } catch (e) { close(); }
+        };
+        raf = window.requestAnimationFrame(step);
+      } catch (e) { close(); } // أي خلل: تُلغى الحركة وتظهر الصفحة كالمعتاد
+    })();
+  </script>
+  <!-- /[Splash] -->
   <div id="home" class="home">
     <header class="hero">
       <div class="hero-brand">
