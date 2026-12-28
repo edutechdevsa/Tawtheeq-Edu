@@ -131,7 +131,7 @@
   </style>
 </head>
 <body>
-  <!-- [Splash] حركة الشعار عند الدخول: 1.6 ثانية، مرة واحدة في اليوم لكل جهاز. قسم مستقل عن بقية الصفحة:
+  <!-- [Splash] حركة الشعار عند الدخول: 2.4 ثانية، مع كل فتح للرابط. قسم مستقل عن بقية الصفحة:
        لحذفه يكفي حذف ما بين علامتي [Splash]، ولإيقافه غيّر ON إلى false. -->
   <style>
     #tdsSp{display:none;position:fixed;inset:0;z-index:10000;overflow:hidden;cursor:pointer;touch-action:none}
@@ -146,7 +146,7 @@
   <div id="tdsSp" aria-hidden="true"><div class="sp-bg"></div><canvas></canvas><div class="sp-lg"><img alt=""></div><div class="sp-nm">منصة التوثيق <b>الذكي</b><small>منظومة رقمية متكاملة للمعلم</small></div></div>
   <script>
     (function () {
-      var ON = true, MS = 1600, MAX_MS = 2600, KEY = 'tdsSplashDay';
+      var ON = true, MS = 2400, MAX_MS = 3400;
       var sp = document.getElementById('tdsSp'), raf = 0, hero = null;
       function close() {
         if (!sp) return;
@@ -158,12 +158,9 @@
         if (raf) window.cancelAnimationFrame(raf);
       }
       try {
-        // لا تظهر في روابط ملف الإنجاز والإدارة، ولا لمن أوقف الحركة في جهازه، ولا أكثر من مرة في اليوم.
+        // لا تظهر في روابط ملف الإنجاز والإدارة، ولا لمن أوقف الحركة في جهازه.
         if (!ON || /[?&](pf|admin)\b/.test(window.location.search) || window.location.hash === '#admin') { close(); return; }
         if (window.matchMedia('(prefers-reduced-motion:reduce)').matches) { close(); return; }
-        var now = new Date(), day = now.getFullYear() + '-' + (now.getMonth() + 1) + '-' + now.getDate();
-        if (window.localStorage.getItem(KEY) === day) { close(); return; }
-        window.localStorage.setItem(KEY, day);
 
         // صمام الأمان: تُزال الشاشة بعد هذه المدة مهما حدث للحركة.
         window.setTimeout(close, MAX_MS);
